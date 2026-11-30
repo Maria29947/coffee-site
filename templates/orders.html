@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>История заказов</h1>
+
+{% if orders %}
+    {% for order in orders %}
+    <div class="card">
+        <h3>Заказ от {{ order.date }}</h3>
+        <p><strong>Клиент:</strong> {{ order.name }}, тел. {{ order.phone }}</p>
+        <p><strong>Адрес:</strong> {{ order.address }}</p>
+        <p><strong>Способ получения:</strong> {{ order.get('delivery', 'Доставка') }}</p>
+        <ul>
+            {% for item in order['items'] %}
+            <li>{{ item }}</li>
+            {% endfor %}
+        </ul>
+        <p class="price">Итого: {{ order.total }} ₽</p>
+    </div>
+    {% endfor %}
+    <p><a href="{{ url_for('clear_orders') }}"
+   onclick="return confirm('ВНИМАНИЕ! Вы собираетесь удалить ВСЕ заказы из истории. Это действие нельзя отменить. Продолжить?');"
+   style="color: #d9534f; font-weight: bold; text-decoration: none;">
+    ✕ Очистить всю историю заказов
+</a></p>
+{% else %}
+    <p>Заказов пока нет. Оформите первый!</p>
+{% endif %}
+{% endblock %}
