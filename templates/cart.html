@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 style="color: var(--coffee-dark);">Ваша корзина</h1>
+
+{% if cart_items %}
+    <div style="background: white; border-radius: 12px; padding: 20px; box-shadow: 0 5px 15px rgba(0,0,0,0.05); margin-bottom: 20px;">
+        {% for item in cart_items %}
+        <div style="display: flex; align-items: center; border-bottom: 1px solid #EFEBE9; padding: 15px 0;">
+            <!-- Картинка блюда (берем из static, файл item.image) -->
+            <img src="{{ url_for('static', filename=item.image) }}" alt="{{ item.name }}"
+                 style="width: 80px; height: 80px; object-fit: cover; border-radius: 8px; margin-right: 20px;"
+                 onerror="this.src='https://via.placeholder.com/80x80?text=Фото'">
+
+            <div style="flex: 1;">
+                <h3 style="margin: 0 0 5px 0; font-size: 18px;">{{ item.name }}</h3>
+                <p style="margin: 0; color: #8D6E63;">{{ item.price }} ₽ / шт.</p>
+            </div>
+
+            <div style="display: flex; align-items: center; gap: 10px; margin-right: 20px;">
+                <a href="{{ url_for('decrease', item_id=item.id) }}"><button style="padding: 5px 12px; background: #8D6E63;">-</button></a>
+                <span style="font-weight: bold; font-size: 18px;">{{ item.qty }}</span>
+                <a href="{{ url_for('increase', item_id=item.id) }}"><button style="padding: 5px 12px; background: #8D6E63;">+</button></a>
+            </div>
+
+            <div style="text-align: right; min-width: 100px;">
+                <strong style="font-size: 18px; display: block; margin-bottom: 5px;">{{ item.position_total }} ₽</strong>
+                <a href="{{ url_for('remove', item_id=item.id) }}" style="color: #D84315; text-decoration: none; font-size: 13px;">✖ Удалить</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div style="text-align: right; margin-bottom: 30px;">
+        <h2 style="color: var(--coffee-dark);">Итого: <span style="color: var(--coffee-accent);">{{ total }} ₽</span></h2>
+        <a href="{{ url_for('order') }}"><button style="font-size: 18px; padding: 15px 40px;">Перейти к оформлению</button></a>
+    </div>
+{% else %}
+    <div class="card" style="text-align: center; padding: 50px;">
+        <h2 style="color: #8D6E63;">Корзина пока пуста</h2>
+        <p>Похоже, вы ещё ничего не выбрали. Загляните в наше меню — там 10 вкусных блюд!</p>
+        <a href="{{ url_for('index') }}"><button>Перейти в меню</button></a>
+    </div>
+{% endif %}
+{% endblock %}

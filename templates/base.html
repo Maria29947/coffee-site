@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Кафе «Вкусный день»{% if page_title %} - {{ page_title }}{% endif %}</title>
+    <style>
+        :root {
+            --coffee-dark: #3E2723;
+            --coffee-light: #EFEBE9;
+            --coffee-accent: #D84315;
+            --text-color: #4E342E;
+        }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--coffee-light);
+            margin: 0;
+            padding: 0;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        header {
+            background-color: var(--coffee-dark);
+            color: white;
+            padding: 15px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #FFB300;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .logo span { color: white; font-family: 'Georgia', serif; }
+
+        nav { display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        nav a, .dropdown-btn {
+            color: white;
+            text-decoration: none;
+            font-size: 15px;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: background 0.3s, color 0.3s;
+            cursor: pointer;
+        }
+        nav a:hover, .dropdown-btn:hover { background-color: rgba(255,255,255,0.1); color: #FFB300; }
+
+        .dropdown { position: relative; display: inline-block; }
+        .dropdown-btn { border: 1px solid rgba(255,255,255,0.3); }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: var(--coffee-dark);
+            min-width: 220px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.3);
+            z-index: 10;
+            border-radius: 5px;
+            top: 100%;
+            right: 0;
+            border: 1px solid #5D4037;
+        }
+        .dropdown-content a {
+            color: white; padding: 12px 16px; text-decoration: none; display: block; font-size: 14px;
+        }
+        .dropdown-content a:hover { background-color: #5D4037; border-radius: 5px; }
+        .dropdown:hover .dropdown-content { display: block; }
+
+        .content { max-width: 1000px; margin: 30px auto; padding: 0 20px; flex: 1; width: 100%; box-sizing: border-box; }
+        .breadcrumbs { font-size: 14px; color: #8D6E63; margin-bottom: 20px; }
+        .breadcrumbs a { color: var(--coffee-accent); text-decoration: none; font-weight: bold; }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(62, 39, 35, 0.08);
+            margin-bottom: 20px;
+        }
+
+        button, .btn {
+            background-color: var(--coffee-accent); color: white; border: none;
+            padding: 10px 20px; border-radius: 8px; font-size: 16px;
+            cursor: pointer; transition: background 0.3s, transform 0.1s;
+            text-decoration: none; display: inline-block; font-weight: 600;
+        }
+        button:hover, .btn:hover { background-color: #BF360C; }
+        button:active { transform: scale(0.98); }
+
+        input, select, textarea {
+            padding: 10px; border: 1px solid #D7CCC8;
+            border-radius: 8px; width: 100%; box-sizing: border-box;
+            font-family: inherit; font-size: 15px; margin-bottom: 10px;
+        }
+        input:focus, select:focus, textarea:focus { outline: 2px solid #FFB300; border-color: transparent; }
+
+        footer {
+            text-align: center; padding: 25px; background-color: var(--coffee-dark);
+            color: #BCAAA4; font-size: 14px; margin-top: auto;
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate { animation: fadeInUp 0.6s ease forwards; }
+
+        /* Стили для кнопок-подсказок в чате */
+        .chat-chip {
+            background: #EFEBE9; color: var(--coffee-dark); padding: 5px 10px;
+            border-radius: 15px; font-size: 12px; cursor: pointer; transition: 0.2s;
+            border: 1px solid #D7CCC8;
+        }
+        .chat-chip:hover { background: var(--coffee-dark); color: white; }
+
+        /* Анимация появления сообщений */
+        @keyframes popIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .chat-msg { animation: popIn 0.3s ease forwards; }
+    </style>
+</head>
+<body>
+    <header>
+        <a href="{{ url_for('home') }}" class="logo">☕ <span>Вкусный день</span></a>
+        <nav>
+            <a href="{{ url_for('home') }}">Главная</a>
+            <a href="{{ url_for('index') }}">Меню</a>
+            <a href="{{ url_for('reviews') }}">Отзывы</a>
+            <a href="{{ url_for('contacts') }}">Контакты</a>
+            <a href="{{ url_for('cart') }}">🛒 Корзина ({{ session.get('cart', {})|length }})</a>
+
+            <div class="dropdown">
+                <span class="dropdown-btn">⚙️ Настройки ▼</span>
+                <div class="dropdown-content">
+                    <a href="#" onclick="toggleSound(); return false;">🔊 Вкл/Выкл звуки</a>
+                    <a href="#" onclick="getLocation(); return false;">📍 Моя геопозиция</a>
+
+                    {% if session.get('user') %}
+                        <a href="{{ url_for('logout') }}" style="color: #FFB300;">👤 Выйти ({{ session.get('user') }})</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}">👤 Войти в аккаунт</a>
+                        <a href="{{ url_for('register') }}">📝 Регистрация</a>
+                    {% endif %}
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <div class="content animate">
+        {% if page_title %}
+        <div class="breadcrumbs">
+            <a href="{{ url_for('home') }}">Главная</a> / {{ page_title }}
+        </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <!-- РЕКЛАМНЫЙ БАННЕР -->
+    <div style="background: linear-gradient(90deg, #3E2723, #5D4037); color: white; text-align: center; padding: 20px;">
+        <h3 style="margin: 0 0 10px 0; color: #FFB300;">🍰 Попробуйте наш новый Тирамису!</h3>
+        <p style="margin: 0 0 15px 0; font-size: 15px;">Скидка 15% на все десерты по промокоду <b>SWEET15</b></p>
+        <a href="{{ url_for('index') }}" class="btn" style="background: #FFB300; color: #3E2723; padding: 8px 20px; font-size: 14px;">Заказать десерт</a>
+    </div>
+
+    <!-- ПОДВАЛ (ТОЛЬКО ОДИН РАЗ!) -->
+    <footer>
+        Кафе «Вкусный день» • Работаем ежедневно с 9:00 до 23:00 • +7 (900) 123-45-67
+    </footer>
+
+    <!-- ЧАТ-БОТ -->
+    <div id="chat-widget" style="position: fixed; bottom: 20px; right: 20px; z-index: 1000; font-family: inherit;">
+
+        <!-- Само окно чата (изначально скрыто) -->
+        <div id="chat-window" style="display: none; width: 320px; height: 450px; background: white; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); flex-direction: column; overflow: hidden; border: 1px solid #D7CCC8; margin-bottom: 15px;">
+            <!-- Шапка чата -->
+            <div style="background: var(--coffee-dark); color: white; padding: 15px; display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <span style="font-size: 24px;">🤖</span>
+                    <div>
+                        <b style="display: block; font-size: 15px;">Помощник кафе</b>
+                        <span style="font-size: 12px; color: #BCAAA4;">онлайн</span>
+                    </div>
+                </div>
+                <span onclick="toggleChat()" style="cursor: pointer; font-size: 20px; font-weight: bold;">✖</span>
+            </div>
+
+            <!-- История сообщений -->
+            <div id="chat-messages" style="flex: 1; padding: 15px; overflow-y: auto; background: #F5F5F5; display: flex; flex-direction: column; gap: 10px;">
+                <!-- Сообщение бота -->
+                <div style="background: white; padding: 10px 15px; border-radius: 10px 10px 10px 0; max-width: 80%; align-self: flex-start; box-shadow: 0 2px 5px rgba(0,0,0,0.05); font-size: 14px;">
+                    Привет! 👋 Я виртуальный помощник кафе «Вкусный день». Чем могу помочь?
+                    <div style="margin-top: 10px; display: flex; flex-wrap: wrap; gap: 5px;">
+                        <span class="chat-chip" onclick="sendQuickReply('Меню')">Меню</span>
+                        <span class="chat-chip" onclick="sendQuickReply('Доставка')">Доставка</span>
+                        <span class="chat-chip" onclick="sendQuickReply('Бронь')">Бронь</span>
+                        <span class="chat-chip" onclick="sendQuickReply('Адрес')">Адрес</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Поле ввода -->
+            <div style="padding: 10px; background: white; border-top: 1px solid #eee; display: flex; gap: 10px;">
+                <input type="text" id="chat-input" placeholder="Напишите сообщение..." style="flex: 1; margin: 0; padding: 10px; border-radius: 20px; border: 1px solid #D7CCC8;" onkeypress="handleChatEnter(event)">
+                <button onclick="sendMessage()" style="border-radius: 50%; width: 40px; height: 40px; padding: 0; display: flex; justify-content: center; align-items: center; background: var(--coffee-accent);">➤</button>
+            </div>
+        </div>
+
+        <!-- Кнопка открытия чата -->
+        <button onclick="toggleChat()" style="border-radius: 50%; width: 65px; height: 65px; font-size: 30px; box-shadow: 0 4px 15px rgba(0,0,0,0.3); background: #4CAF50; border: 2px solid white; cursor: pointer; transition: transform 0.3s; float: right;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+            💬
+        </button>
+    </div>
+
+    <script>
+        // --- ЛОГИКА ЧАТ-БОТА ---
+        function toggleChat() {
+            const chatWindow = document.getElementById('chat-window');
+            if (chatWindow.style.display === 'none' || chatWindow.style.display === '') {
+                chatWindow.style.display = 'flex';
+                document.getElementById('chat-input').focus();
+            } else {
+                chatWindow.style.display = 'none';
+            }
+        }
+
+        function handleChatEnter(e) {
+            if (e.key === 'Enter') sendMessage();
+        }
+
+        function sendQuickReply(text) {
+            addUserMessage(text);
+            processBotResponse(text);
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (text !== '') {
+                addUserMessage(text);
+                processBotResponse(text);
+                input.value = '';
+            }
+        }
+
+        function addUserMessage(text) {
+            const messages = document.getElementById('chat-messages');
+            const msg = document.createElement('div');
+            msg.className = 'chat-msg';
+            msg.style.cssText = 'background: var(--coffee-accent); color: white; padding: 10px 15px; border-radius: 10px 10px 0 10px; max-width: 80%; align-self: flex-end; box-shadow: 0 2px 5px rgba(0,0,0,0.1); font-size: 14px;';
+            msg.innerText = text;
+            messages.appendChild(msg);
+            messages.scrollTop = messages.scrollHeight;
+        }
+
+        func0);
+        }
+
+        // --- ЗВУКИ ---
+        if (localStorage.getItem('soundOn') === null) {
+            localStorage.setItem('soundOn', 'true');
+        }
+
+        function toggleSound() {
+            const current = localStorage.getItem('soundOn');
+            if (current === 'true') {
+                localStorage.setItem('soundOn', 'false');
+                alert("Звуки выключены");
+            } else {
+                localStorage.setItem('soundOn', 'true');
+                alert("Звуки включены");
+                playClickSound();
+            }
+        }
+
+        function playClickSound() {
+            if (localStorage.getItem('soundOn') === 'false') return;
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const oscillator = audioCtx.createOscillator();
+                const gainNode = audioCtx.createGain();
+                oscillator.type = 'triangle';
+                oscillator.frequency.setValueAtTime(500, audioCtx.currentTime);
+                oscillator.frequency.exponentialRampToValueAtTime(150, audioCtx.currentTime + 0.05);
+                gainNode.gain.setValueAtTime(0.6, audioCtx.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.05);
+                oscillator.connect(gainNode);
+                gainNode.connect(audioCtx.destination);
+                oscillator.start();
+                oscillator.stop(audioCtx.currentTime + 0.05);
+            } catch (e) {}
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const clickableElements = document.querySelectorAll('button, .btn, .add-btn, nav a:not(.logo), .dropdown-btn');
+            clickableElements.forEach(el => {
+                el.addEventListener('click', playClickSound);
+            });
+        });
+
+        // --- ГЕОЛОКАЦИЯ ---
+        function getLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        const lat = position.coords.latitude.toFixed(4);
+                        const lon = position.coords.longitude.toFixed(4);
+                        alert(`📍 Ваша геопозиция:\nШирота: ${lat}\nДолгота: ${lon}\n\nМы находимся по адресу: г. Москва, ул. Кофейная, д. 1`);
+                    },
+                    (error) => {
+                        alert("Не удалось определить местоположение. Разрешите доступ к геолокации в браузере.");
+                    }
+                );
+            } else {
+                alert("Геолокация не поддерживается вашим браузером.");
+            }
+        }
+    </script>
+</body>
+</html>

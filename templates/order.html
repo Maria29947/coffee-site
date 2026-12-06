@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 style="color: var(--coffee-dark);">Оформление заказа</h1>
+
+{% if error %}
+<div style="background: #FFEBEE; color: #C62828; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 5px solid #C62828;">
+    {{ error }}
+</div>
+{% endif %}
+
+<div style="display: grid; grid-template-columns: 3fr 2fr; gap: 30px;">
+    <!-- ФОРМА -->
+    <div class="card">
+        <form action="{{ url_for('order') }}" method="POST" id="orderForm">
+            <h3 style="margin-top: 0; color: var(--coffee-dark);">1. Контактные данные</h3>
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="tel" name="phone" id="phone" placeholder="Телефон (например: +7 900 123-45-67)" required>
+
+            <h3 style="margin-top: 25px; color: var(--coffee-dark);">2. Способ получения</h3>
+            <div style="display: flex; gap: 20px; margin-bottom: 15px;">
+                <label style="cursor: pointer; font-weight: bold;"><input type="radio" name="delivery" value="Самовывоз" onclick="toggleAddress()" checked> 🚶 Самовывоз</label>
+                <label style="cursor: pointer; font-weight: bold;"><input type="radio" name="delivery" value="Доставка" onclick="toggleAddress()"> 🚗 Доставка</label>
+            </div>
+
+            <!-- ДОРОГА С МАШИНКОЙ -->
+            <div id="road-container" style="display: none; position: relative; height: 50px; margin-bottom: 15px; overflow: hidden; background: #D7CCC8; border-radius: 8px; border-bottom: 3px dashed #8D6E63;">
+                <div id="delivery-car" style="position: absolute; bottom: 5px; left: -80px; font-size: 35px; transition: left 4s linear;">🚚💨</div>
+            </div>
+
+            <!-- Поле адреса (скрыто по умолчанию) -->
+            <div id="addressBlock" style="display: none;">
+                <input type="text" name="address" id="address" placeholder="Улица, дом, квартира">
+            </div>
+
+            <h3 style="margin-top: 25px; color: var(--coffee-dark);">3. Время получения / доставки</h3>
+            <div style="display: flex; gap: 10px; margin-bottom: 15px;">
+                <input type="date" name="delivery_date" id="delivery_date" required>
+                <input type="time" name="delivery_time" id="delivery_time" required>
+            </div>
+
+            <label style="display: flex; align-items: center; gap: 10px; cursor: pointer; background: #FFF8E1; padding: 10px; border-radius: 8px; border: 1px solid #FFE082;">
+                <input type="checkbox" name="is_preorder" value="yes" style="width: auto; margin: 0;">
+                <span style="font-weight: bold;">Это предзаказ (на завтра или позже)</span>
+            </label>
+
+            <h3 style="margin-top: 25px; color: var(--coffee-dark);">4. Оплата</h3>
+            <div style="display: flex; gap: 20px;">
+                <label style="cursor: pointer; font-weight: bold;"><input type="radio" name="payment" value="Картой онлайн" checked> 💳 Картой онлайн</label>
+                <label style="cursor: pointer; font-weight: bold;"><input type="radio" name="payment" value="Наличными при получении"> 💵 Наличными</label>
+            </div>
+
+            <button type="submit" style="width: 100%; margin-top: 30px; font-size: 18px;">Подтвердить заказ</button>
+        </form>
+    </div>
+
+    <!-- ИТОГИ -->
+    <div class="card" style="background: var(--coffee-dark); color: white; align-self: start;">
+        <h3 style="margin-top: 0; color: #FFB300;">Ваш заказ</h3>
+        <ul style="list-style: none; padding: 0;">
+            {% for item in cart_items %}
+            <li style="display: flex; justify-content: space-between; margin-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 10px;">
+                <span>{{ item.name }} <small style="color: #BCAAA4;">x{{ item.qty }}</small></span>
+                <span>{{ item.position_total }} ₽</span>
+            </li>
+            {% endfor %}
+        </ul>
+        <h2 style="text-align: right; margin-top: 20px; color: #FFB300;">Итого: {{ total }} ₽</h2>
+    </div>
+</div>
+
+<script>
+    // Логика скрытия/показа адреса и анимации машинки
+    function toggleAddress() {
+        const deliveryRadios = document.getElementsByName('delivery');
+        const addressBlock = document.getElementById('addressBlock');
+        const addressInput = document.getElementById('address');
+        const road = document.getElementById('road-container');
+        const car = document.getElementById('delivery-car');
+
+        let isDelivery = false;
+        for (let radio of deliveryRadios) {
+            if (radio.checked && radio.value === 'Доставка') {
+                isDelivery = true;
+            }
+        }
+
+        if (isDelivery) {
+            addressBlock.style.display = 'block';
+            addressInput.required = true;
+
+            // Показываем дорогу и запускаем машинку
+            road.style.display = 'block';
+            car.style.left = '-80px'; // Сброс машинки в начало
+            setTimeout(() => {
+                car.style.left = '100%'; // Машинка едет вправо
+            }, 50);
+
+        } else {
+            addressBlock.style.display = 'none';
+            addressInput.required = false;
+            addressInput.value = '';
+
+            // Прячем дорогу
+            road.style.display = 'none';
+        }
+    }
+</script>
+{% endblock %}
