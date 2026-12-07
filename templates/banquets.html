@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+    <div>
+        <h1 style="color: var(--coffee-dark);">Банкеты и корпоративы</h1>
+        <p style="font-size: 18px; line-height: 1.6;">Устали от офисных стен? Хотите провести незабываемый день рождения или свадьбу? Наше кафе идеально подходит для проведения мероприятий любого масштаба.</p>
+
+        <ul style="font-size: 16px; line-height: 1.8; margin-top: 20px;">
+            <li>✅ Вместимость до 50 человек</li>
+            <li>✅ Специальное банкетное меню</li>
+            <li>✅ Сопровождение праздников (ведущий, музыка)</li>
+            <li>✅ Вызов такси для гостей</li>
+            <li>✅ Детская игровая зона</li>
+        </ul>
+    </div>
+
+    <div class="card" style="background: #FFF8E1;">
+        <h2 style="margin-top: 0; color: var(--coffee-dark); text-align: center;">Оставить заявку</h2>
+        <form action="{{ url_for('banquets') }}" method="POST">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="tel" name="phone" placeholder="Телефон" required>
+            <input type="date" name="date" required>
+            <input type="number" name="guests" placeholder="Количество гостей" min="1" required>
+            <textarea name="message" placeholder="Расскажите о вашем мероприятии" style="height: 100px; font-family: inherit;"></textarea>
+            <button type="submit" style="width: 100%; background: var(--coffee-dark);">Отправить заявку</button>
+        </form>
+        {% if success %}
+        <p style="color: green; font-weight: bold; text-align: center; margin-top: 15px;">Спасибо! Мы свяжемся с вами в ближайшее время.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

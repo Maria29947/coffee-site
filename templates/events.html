@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1 style="color: var(--coffee-dark); text-align: center;">Афиша мероприятий</h1>
+<p style="text-align: center; color: #8D6E63; margin-bottom: 40px;">Каждую неделю у нас что-то интересное! Ждем вас!</p>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px;">
+    <div class="card" style="border-top: 5px solid var(--coffee-accent);">
+        <h2 style="color: var(--coffee-dark); margin-top: 0;">🎸 Живой звук</h2>
+        <p style="font-weight: bold; color: var(--coffee-accent);">Каждую пятницу в 19:00</p>
+        <p>Акустические вечера с гитарой. Открытый микрофон для всех желающих! Приходите послушать или спеть сами.</p>
+        <a href="{{ url_for('home') }}#booking-form" class="btn" style="margin-top: 10px;">Забронировать столик</a>
+    </div>
+
+    <div class="card" style="border-top: 5px solid #9C27B0;">
+        <h2 style="color: var(--coffee-dark); margin-top: 0;">🎤 Караоке-вечер</h2>
+        <p style="font-weight: bold; color: #9C27B0;">Каждую субботу в 20:00</p>
+        <p>Почувствуйте себя звездой! Огромная база песен, отличный звук и море позитива. Вход свободный.</p>
+        <a href="{{ url_for('home') }}#booking-form" class="btn" style="margin-top: 10px; background: #9C27B0;">Забронировать столик</a>
+    </div>
+
+    <div class="card" style="border-top: 5px solid #4CAF50;">
+        <h2 style="color: var(--coffee-dark); margin-top: 0;">🎲 Игровая зона</h2>
+        <p style="font-weight: bold; color: #4CAF50;">Каждое воскресенье с 12:00 до 18:00</p>
+        <p>Настольные игры, приставки и настольный футбол! Отличный вариант провести время с друзьями или семьей.</p>
+    </div>
+
+    <div class="card" style="border-top: 5px solid #FFB300;">
+        <h2 style="color: var(--coffee-dark); margin-top: 0;">🧸 Детские праздники</h2>
+        <p style="font-weight: bold; color: #FFB300;">По предварительной записи</p>
+        <p>Аниматоры, мастер-классы и специальное детское меню. Сделаем день рождения вашего ребенка незабываемым!</p>
+        <a href="{{ url_for('banquets') }}" class="btn" style="margin-top: 10px; background: #FFB300; color: black;">Узнать подробнее</a>
+    </div>
+</div>
+{% endblock %}

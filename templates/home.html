@@ -1,0 +1,151 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- СЛАЙДЕР -->
+<div class="slider-container" style="position: relative; height: 450px; border-radius: 12px; overflow: hidden; margin-bottom: 40px; box-shadow: 0 10px 25px rgba(62, 39, 35, 0.2);">
+
+    <!-- Слайд 1 -->
+    <div class="slide active" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 1; transition: opacity 1s ease-in-out; background: linear-gradient(rgba(62, 39, 35, 0.6), rgba(62, 39, 35, 0.6)), url('{{ url_for('static', filename='home1.jpg') }}') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white;">
+        <h1 style="font-size: 46px; margin-bottom: 10px; transform: translateY(20px); animation: slideUp 1s forwards; font-family: 'Georgia', serif;">Кафе «Вкусный день»</h1>
+        <p style="font-size: 20px; margin-bottom: 25px; transform: translateY(20px); animation: slideUp 1.2s forwards; max-width: 600px;">Уютное место, где каждый завтрак, обед и ужин — маленький праздник</p>
+        <a href="{{ url_for('index') }}" class="btn" style="background-color: #FFB300; color: #3E2723; font-size: 18px; padding: 12px 30px; transform: translateY(20px); animation: slideUp 1.4s forwards; font-weight: bold;">Смотреть меню</a>
+    </div>
+
+    <!-- Слайд 2 -->
+    <div class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; background: linear-gradient(rgba(62, 39, 35, 0.6), rgba(62, 39, 35, 0.6)), url('{{ url_for('static', filename='home2.jpg') }}') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white;">
+        <h1 style="font-size: 42px; margin-bottom: 10px; font-family: 'Georgia', serif;">Попробуйте наше новое меню</h1>
+        <p style="font-size: 20px; margin-bottom: 25px; max-width: 600px;">Свежие ингредиенты и авторские рецепты от нашего шеф-повара</p>
+        <a href="{{ url_for('index') }}" class="btn" style="background-color: #4CAF50; font-size: 18px; padding: 12px 30px;">Перейти в меню</a>
+    </div>
+
+    <!-- Слайд 3 -->
+    <div class="slide" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1s ease-in-out; background: linear-gradient(rgba(62, 39, 35, 0.6), rgba(62, 39, 35, 0.6)), url('{{ url_for('static', filename='home3.jpg') }}') center/cover no-repeat; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; color: white;">
+        <h1 style="font-size: 42px; margin-bottom: 10px; font-family: 'Georgia', serif;">Забронируйте столик онлайн</h1>
+        <p style="font-size: 20px; margin-bottom: 25px; max-width: 600px;">Идеальное место для встречи с друзьями или романтического свидания</p>
+        <a href="#booking-form" class="btn" style="background-color: var(--coffee-accent); font-size: 18px; padding: 12px 30px;">Забронировать</a>
+    </div>
+
+    <!-- Точки навигации -->
+    <div style="position: absolute; bottom: 20px; width: 100%; text-align: center; z-index: 10;">
+        <span class="dot active" onclick="currentSlide(0)" style="height: 12px; width: 12px; margin: 0 8px; background-color: #FFB300; border-radius: 50%; display: inline-block; cursor: pointer; transition: 0.3s;"></span>
+        <span class="dot" onclick="currentSlide(1)" style="height: 12px; width: 12px; margin: 0 8px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer; transition: 0.3s;"></span>
+        <span class="dot" onclick="currentSlide(2)" style="height: 12px; width: 12px; margin: 0 8px; background-color: rgba(255,255,255,0.5); border-radius: 50%; display: inline-block; cursor: pointer; transition: 0.3s;"></span>
+    </div>
+</div>
+
+<!-- КРАТКИЕ ПРЕИМУЩЕСТВА -->
+<div style="display: flex; justify-content: space-around; text-align: center; margin-bottom: 50px; flex-wrap: wrap; gap: 20px;">
+    <div class="animate" style="flex: 1; min-width: 200px;">
+        <span style="font-size: 40px;">🚀</span>
+<b style="font-size: 18px; color: var(--coffee-dark);">Быстрая доставка</b>
+<small style="color: #8D6E63;">За 40 минут по городу</small>
+    </div>
+    <div class="animate" style="flex: 1; min-width: 200px;">
+        <span style="font-size: 40px;">🍕</span>
+<b style="font-size: 18px; color: var(--coffee-dark);">Свежие продукты</b>
+<small style="color: #8D6E63;">Готовим только на заказ</small>
+    </div>
+    <div class="animate" style="flex: 1; min-width: 200px;">
+        <span style="font-size: 40px;">🎉</span>
+<b style="font-size: 18px; color: var(--coffee-dark);">Уютная атмосфера</b>
+<small style="color: #8D6E63;">Идеально для встреч</small>
+    </div>
+</div>
+
+<!-- АКЦИИ -->
+<h2 style="text-align: center; color: var(--coffee-dark); font-family: 'Georgia', serif; font-size: 32px; margin-bottom: 30px;">Акции и спецпредложения</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 50px;">
+    <div class="card animate" style="border-top: 5px solid #FFB300; text-align: center;">
+        <h3 style="color: var(--coffee-dark); margin-top: 0;">🍱 Бизнес-ланч</h3>
+        <p style="color: #8D6E63; font-size: 15px;">С 12:00 до 16:00. Салат, суп и горячее всего за <b>450 ₽</b>.</p>
+    </div>
+    <div class="card animate" style="border-top: 5px solid #4CAF50; text-align: center;">
+        <h3 style="color: var(--coffee-dark); margin-top: 0;">👨‍🍳 Совет шеф-повара</h3>
+        <p style="color: #8D6E63; font-size: 15px;">Попробуйте наш новый сырный суп с трюфельным маслом.</p>
+    </div>
+    <div class="card animate" style="border-top: 5px solid var(--coffee-accent); text-align: center;">
+        <h3 style="color: var(--coffee-dark); margin-top: 0;">⏰ Счастливые часы</h3>
+        <p style="color: #8D6E63; font-size: 15px;">Скидка 20% на все напитки с 17:00 до 19:00.</p>
+    </div>
+</div>
+
+<!-- ЖИВАЯ ГАЛЕРЕЯ -->
+<h2 style="text-align: center; color: var(--coffee-dark); font-family: 'Georgia', serif; font-size: 32px; margin-bottom: 30px;">Атмосфера кафе</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 50px;">
+    <!-- Замени картинки, если хочешь другие -->
+    <img src="{{ url_for('static', filename='home2.jpg') }}" alt="Зал" class="animate" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; cursor: pointer; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="window.open(this.src)">
+    <img src="{{ url_for('static', filename='home3.jpg') }}" alt="Бар" class="animate" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; cursor: pointer; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="window.open(this.src)">
+    <img src="{{ url_for('static', filename='1.jpg') }}" alt="Еда" class="animate" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; cursor: pointer; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="window.open(this.src)">
+    <img src="{{ url_for('static', filename='5.jpg') }}" alt="Кофе" class="animate" style="width: 100%; height: 220px; object-fit: cover; border-radius: 10px; cursor: pointer; transition: transform 0.3s;" onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'" onclick="window.open(this.src)">
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-bottom: 40px;" id="booking-form">
+    <!-- БРОНИРОВАНИЕ -->
+    <div class="card animate" style="background: white; border: 1px solid #EFEBE9;">
+        <h2 style="margin-top: 0; color: var(--coffee-dark); text-align: center;">Забронировать столик</h2>
+        <form action="{{ url_for('booking') }}" method="POST" style="display: flex; flex-direction: column; gap: 10px;">
+            <input type="text" name="name" placeholder="Ваше имя" required>
+            <input type="tel" name="phone" placeholder="Телефон" required>
+            <div style="display: flex; gap: 10px;">
+                <input type="date" name="date" required style="width: 50%;">
+                <input type="time" name="time" required style="width: 50%;">
+            </div>
+            <input type="number" name="guests" placeholder="Кол-во гостей" min="1" max="20" required>
+            <button type="submit" style="background-color: var(--coffee-dark); margin-top: 10px; width: 100%;">Забронировать</button>
+        </form>
+    </div>
+
+    <!-- БЛОК ОТЗЫВОВ -->
+    <div class="card animate" style="background: #FFF8E1; border: 1px solid #FFE082; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+        <h2 style="color: var(--coffee-dark);">Отзывы гостей</h2>
+        <p style="color: #8D6E63; font-size: 16px; margin-bottom: 20px;">Нам очень важно ваше мнение! Почитайте, что говорят о нас другие, или оставьте свой отзыв.</p>
+        <a href="{{ url_for('reviews') }}" class="btn" style="background-color: #FFB300; color: var(--coffee-dark); font-weight: bold; font-size: 18px;">Читать и оставить отзыв</a>
+    </div>
+</div>
+
+<style>
+    /* Анимация текста в слайдере */
+    @keyframes slideUp {
+        to { transform: translateY(0); opacity: 1; }
+    }
+
+    /* Настройки слайдов */
+    .slide { z-index: 1; }
+    .slide.active { z-index: 2; }
+    .dot.active { background-color: #FFB300 !important; transform: scale(1.3); }
+</style>
+
+<script>
+    // Логика слайдера
+    let slideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+
+    function showSlide(n) {
+        slides.forEach(s => {
+            s.style.opacity = '0';
+            s.classList.remove('active');
+        });
+        dots.forEach(d => d.classList.remove('active'));
+
+        slideIndex = (n + slides.length) % slides.length;
+
+        slides[slideIndex].style.opacity = '1';
+        slides[slideIndex].classList.add('active');
+        dots[slideIndex].classList.add('active');
+    }
+
+    function currentSlide(n) {
+        showSlide(n);
+        resetTimer(); // Сбрасываем таймер, если нажали вручную
+    }
+
+    // Автоматическое переключение каждые 5 секунд
+    let slideTimer = setInterval(() => showSlide(slideIndex + 1), 5000);
+
+    function resetTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(() => showSlide(slideIndex + 1), 5000);
+    }
+</script>
+{% endblock %}

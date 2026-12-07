@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="card" style="max-width: 400px; margin: 0 auto;">
+    <h2 style="text-align: center; color: var(--coffee-dark);">Вход</h2>
+
+    {% if error %}
+    <div style="background: #FFEBEE; color: #C62828; padding: 10px; border-radius: 5px; margin-bottom: 15px; text-align: center;">{{ error }}</div>
+    {% endif %}
+
+    <form method="POST">
+        <input type="text" name="username" placeholder="Ваш логин" required>
+        <input type="password" name="password" placeholder="Ваш пароль" required>
+        <button type="submit" style="width: 100%; margin-top: 10px;">Войти</button>
+    </form>
+    <p style="text-align: center; margin-top: 15px; font-size: 14px;">Нет аккаунта? <a href="{{ url_for('register') }}" style="color: var(--coffee-accent);">Зарегистрироваться</a></p>
+</div>
+{% endblock %}
